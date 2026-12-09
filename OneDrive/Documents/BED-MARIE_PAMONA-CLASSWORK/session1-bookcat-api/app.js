@@ -7,7 +7,7 @@ const bookCopyController = require('./controllers/bookCopyController');
 
 const copySchema = Joi.object({
   isbn: Joi.string().length(10).required(),
-  copyNo: Joi.number().integer().min(1).required()
+  copyNo: Joi.number().integer().min(1).max(255).required()
 });
 
 const app = express();
@@ -448,3 +448,4 @@ app.post('/books/:isbn/copies', bookCopyController.createCopy);
 app.listen(port, () => {
   console.log(`bookcat-api listening on http://localhost:${port}`);
 });
+
